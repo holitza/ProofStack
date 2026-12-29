@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ProofStack | Release review</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f6f7fb;
+        color: #152139;
+        font:
+          14px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+        --blue: #304fdd;
+        --ink: #142139;
+        --muted: #596880;
+        --line: #dfe4ee;
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        background: none;
+        cursor: pointer;
+        border: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-weight: 600;
+        padding: 0;
+      }
+      button:hover {
+        color: var(--blue);
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #8ba4fd;
+        outline-offset: 2px;
+      }
+      button:active {
+        transform: translateY(1px);
+      }
+      svg {
+        flex: none;
+        vertical-align: middle;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      .wrap {
+        width: min(1150px, 92%);
+        margin: auto;
+      }
+      nav,
+      .line,
+      .brand,
+      .btn,
+      .side {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      nav {
+        height: 72px;
+        gap: 30px;
+      }
+      .brand {
+        font-size: 22px;
+        letter-spacing: -1px;
+        font-weight: 750;
+        gap: 8px;
+        margin-right: 15px;
+      }
+      nav button {
+        font-size: 14px;
+        color: var(--muted);
+        height: 100%;
+      }
+      nav .active {
+        color: var(--blue);
+        box-shadow: inset 0 -3px var(--blue);
+      }
+      .end {
+        margin-left: auto;
+      }
+      .line {
+        justify-content: space-between;
+      }
+      .intro {
+        margin: 30px 0 21px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 33px;
+        line-height: 1.18;
+        letter-spacing: -1.2px;
+      }
+      p,
+      .muted {
+        color: var(--muted);
+      }
+      .intro p {
+        margin-top: 6px;
+        font-size: 15px;
+      }
+      .btn {
+        border-radius: 8px;
+        padding: 11px 17px;
+        background: var(--blue);
+        color: white;
+        gap: 8px;
+        white-space: nowrap;
+        font-size: 14px;
+        box-shadow: 0 2px 3px #09297e18;
+      }
+      .btn:hover {
+        background: #203da9;
+        color: white;
+      }
+      .hero {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background: linear-gradient(110deg, #101e41, #172959 64%, #152654);
+        border-radius: 14px;
+        padding: 25px 29px;
+        color: white;
+        gap: 16px;
+      }
+      .wave {
+        position: absolute;
+        width: 63%;
+        height: 100%;
+        right: 0;
+        top: 0;
+        z-index: -1;
+        pointer-events: none;
+      }
+      .eyebrow {
+        font:
+          600 11px/1.45 ui-monospace,
+          Consolas,
+          monospace;
+        letter-spacing: 1.25px;
+        text-transform: uppercase;
+        color: #54637d;
+      }
+      .hero .eyebrow {
+        color: #b0c6ff;
+      }
+      .hero h2 {
+        font-size: 17px;
+        letter-spacing: -0.2px;
+        margin: 7px 0 3px;
+        font-weight: 500;
+      }
+      .rate {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 34px;
+        letter-spacing: -1px;
+        font-weight: bold;
+        line-height: 1.2;
+      }
+      .rate span {
+        color: #afc0e4;
+        font-weight: 500;
+      }
+      .rate small {
+        font-size: 14px;
+        letter-spacing: 0;
+        color: #d3dfff;
+        font-weight: 400;
+      }
+      .source {
+        border: 1px solid #ffffff60;
+        border-radius: 8px;
+        padding: 10px 14px;
+        color: white;
+        background: #16275adc;
+        font-size: 13px;
+      }
+      .source:hover {
+        background: #fff;
+        color: var(--ink);
+      }
+      .grid {
+        margin-top: 22px;
+        display: grid;
+        grid-template-columns: 41% 1fr;
+        gap: 20px;
+        align-items: start;
+      }
+      .panel {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        box-shadow: 0 2px 5px #13204505;
+        overflow: hidden;
+      }
+      .top {
+        padding: 20px 21px 14px;
+      }
+      h2 {
+        font-size: 18px;
+        letter-spacing: -0.45px;
+      }
+      .tiny {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .filters {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      .filters button {
+        padding: 6px 10px;
+        background: #f4f6fa;
+        color: #4a5870;
+        border-radius: 7px;
+        font-size: 12px;
+      }
+      .filters button[aria-pressed="true"] {
+        background: #e7edff;
+        color: #2545c9;
+      }
+      .filters button:hover {
+        background: #dee6f8;
+      }
+      .row {
+        display: flex;
+        width: 100%;
+        text-align: left;
+        gap: 13px;
+        justify-content: start;
+        padding: 16px 21px;
+        border-top: 1px solid #e8ebf2;
+        font-size: 14px;
+      }
+      .row:hover {
+        background: #f7f9fe;
+      }
+      .row[aria-current="true"] {
+        background: #f0f4ff;
+        box-shadow: inset 3px 0 var(--blue);
+      }
+      .row small,
+      .subtitle {
+        display: block;
+        font-size: 12px;
+        font-weight: 400;
+        color: #62708a;
+        margin-top: 1px;
+      }
+      .tile {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        background: #eff2f8;
+        color: #54657f;
+        flex: none;
+      }
+      .row[aria-current="true"] .tile {
+        color: #2848ce;
+        background: #dfe8ff;
+      }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 9px;
+        font-size: 12px;
+        border-radius: 20px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .fail {
+        background: #ffeded;
+        color: #ae292e;
+      }
+      .pass {
+        background: #e1f7ed;
+        color: #116849;
+      }
+      .review {
+        background: #fff2d6;
+        color: #855005;
+      }
+      .pending {
+        background: #e6edff;
+        color: #294ab7;
+      }
+      .detail {
+        padding: 22px 25px;
+      }
+      .detail h2 {
+        font-size: 21px;
+      }
+      .detail .line {
+        align-items: flex-start;
+      }
+      .section {
+        margin-top: 22px;
+      }
+      .quote {
+        font-size: 16px;
+        line-height: 1.55;
+        margin-top: 7px;
+        color: #1f2a43;
+      }
+      del,
+      ins {
+        padding: 1px 4px;
+        border-radius: 4px;
+        font-weight: 600;
+      }
+      del {
+        background: #ffe4e4;
+        color: #aa242b;
+      }
+      ins {
+        text-decoration: none;
+        background: #d9f6e8;
+        color: #116347;
+      }
+      .evidence {
+        padding: 13px 15px;
+        background: #f5f7fb;
+        border-radius: 8px;
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin-top: 18px;
+        font-size: 13px;
+      }
+      .evidence svg {
+        color: #4664bf;
+        margin-top: 2px;
+      }
+      .evidence p {
+        margin-top: 3px;
+      }
+      .link {
+        color: #2948c5;
+        display: inline-flex;
+        gap: 4px;
+      }
+      .foot {
+        margin-top: 21px;
+        border-top: 1px solid var(--line);
+        padding-top: 17px;
+      }
+      .foot p {
+        font-size: 12px;
+        max-width: 250px;
+      }
+      footer {
+        padding: 17px 0 28px;
+        color: #596880;
+        font-size: 12px;
+      }
+      .empty {
+        padding: 30px 20px;
+      }
+      dialog {
+        color: var(--ink);
+        width: min(500px, 94%);
+        border: 0;
+        border-radius: 16px;
+        padding: 25px;
+        box-shadow: 0 20px 70px #12204844;
+      }
+      dialog::backdrop {
+        background: #0a173c6b;
+      }
+      dialog h2 {
+        font-size: 22px;
+      }
+      dialog p {
+        margin: 12px 0;
+      }
+      dialog .line {
+        margin-bottom: 15px;
+      }
+      dialog ol {
+        padding-left: 20px;
+      }
+      dialog li {
+        padding: 7px 0;
+      }
+      dialog input {
+        padding: 9px;
+        border-radius: 6px;
+        border: 1px solid #a5b0c5;
+        width: 100%;
+        margin: 6px 0 14px;
+      }
+      dialog form {
+        border-top: 1px solid var(--line);
+        margin-top: 20px;
+        padding-top: 16px;
+      }
+      dialog .side {
+        flex-wrap: wrap;
+      }
+      #message {
+        position: fixed;
+        bottom: 19px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #142344;
+        color: white;
+        padding: 11px 17px;
+        border-radius: 9px;
+        width: max-content;
+        max-width: 90%;
+        pointer-events: none;
+      }
+      #message:empty {
+        display: none;
+      }
+      @media (max-width: 990px) {
+        .wrap {
+          width: 95%;
+        }
+        .grid {
+          grid-template-columns: 43% 1fr;
+          gap: 12px;
+        }
+        .row {
+          padding: 14px 12px;
+          gap: 8px;
+        }
+        .detail,
+        .top {
+          padding: 17px;
+        }
+        .filters button {
+          padding: 6px 7px;
+        }
+        nav {
+          gap: 18px;
+        }
+        .foot {
+          flex-wrap: wrap;
+        }
+      }
+      @media (max-width: 800px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .wrap {
+          width: 92%;
+        }
+        nav {
+          height: auto;
+          flex-wrap: wrap;
+          gap: 0 22px;
+          padding-top: 13px;
+        }
+        .brand {
+          width: 100%;
+        }
+        nav button {
+          font-size: 13px;
+          height: 44px;
+        }
+        .intro {
+          margin: 21px 0 16px;
+          align-items: flex-start;
+        }
+        .intro p {
+          font-size: 13px;
+        }
+        .intro h1 {
+          font-size: 26px;
+        }
+        .hero {
+          padding: 19px;
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .rate {
+          font-size: 28px;
+          gap: 8px;
+          flex-wrap: wrap;
+        }
+        .rate small {
+          font-size: 13px;
+        }
+        .wave {
+          opacity: 0.65;
+        }
+        .source {
+          font-size: 12px;
+          padding: 7px 10px;
+        }
+        .row {
+          padding: 13px 16px;
+        }
+        .btn {
+          font-size: 13px;
+          padding: 10px 12px;
+        }
+        .grid {
+          margin-top: 14px;
+        }
+        .detail {
+          scroll-margin: 10px;
+        }
+        .foot p {
+          max-width: none;
+        }
+        footer.line {
+          flex-wrap: wrap;
+        }
+      }
+      @media (max-width: 520px) {
+        nav {
+          gap: 0 14px;
+        }
+        .brand {
+          font-size: 20px;
+        }
+        nav button {
+          font-size: 12px;
+        }
+        nav .end svg {
+          display: none;
+        }
+        .intro {
+          flex-wrap: wrap;
+        }
+        .rate small {
+          width: 100%;
+        }
+        .tile {
+          width: 29px;
+          height: 32px;
+        }
+        .row {
+          font-size: 13px;
+          padding: 12px 10px;
+        }
+        .tag {
+          font-size: 11px;
+          padding: 4px 7px;
+        }
+        .filters {
+          gap: 4px;
+        }
+        .top {
+          padding: 14px 11px;
+        }
+        .detail h2 {
+          font-size: 18px;
+        }
+        .hero .eyebrow {
+          font-size: 10px;
+        }
+        .quote {
+          font-size: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap">
+        <div class="brand">
+          <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <path fill="#93acff" d="M1 22l15-8 15 8-15 8z" />
+            <path fill="#5879fd" d="M1 16l15-8 15 8-15 8z" />
+            <path fill="#2948dc" d="M1 10l15-8 15 8-15 8z" />
+            <path
+              d="M11 10l4 2.5 6-5"
+              stroke="white"
+              stroke-width="2"
+              fill="none"
+            /></svg
+          >ProofStack
+        </div>
+        <button class="active" data-action="home">Review</button
+        ><button data-action="history">Activity</button
+        ><button data-action="help">How it works</button
+        ><button class="end" data-action="reset">Reset demo</button>
+      </nav>
+    </header>
+    <main class="wrap">
+      <div class="line intro">
+        <div>
+          <h1>Release impact</h1>
+          <p>Check marketing claims against the latest product limits.</p>
+        </div>
+        <button class="btn" id="run" data-action="run">Run checks</button>
+      </div>
+      <div class="hero line">
+        <svg
+          class="wave"
+          viewBox="0 0 680 170"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        ></svg>
+        <div id="summary"></div>
+        <button class="source" data-action="source">View source</button>
+      </div>
+      <div class="grid">
+        <section class="panel" aria-label="Asset list">
+          <div class="top">
+            <div class="line">
+              <h2>Marketing assets</h2>
+              <span class="tiny" id="count"></span>
+            </div>
+            <div class="filters" id="filters"></div>
+          </div>
+          <div id="rows"></div>
+        </section>
+        <section
+          class="panel detail"
+          tabindex="-1"
+          id="detail"
+          aria-label="Claim details"
+        ></section>
+      </div>
+      <footer class="line">
+        <span>ProofStack &nbsp; / &nbsp; Portfolio demo by Matt Holitza</span
+        ><span>Fictional data &nbsp; · &nbsp; Local session only</span>
+      </footer>
+    </main>
+    <dialog aria-labelledby="heading"></dialog>
+    <div id="message" role="status"></div>
+    <script>
+      /*BUNDLE*/
+    </script>
+  </body>
+</html>

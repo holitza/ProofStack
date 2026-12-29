@@ -1,0 +1,42 @@
+{
+  "release": "2.4",
+  "limits": { "Pro": 5000, "Enterprise": 10000 },
+  "previous": { "Pro": 10000, "Enterprise": 10000 },
+  "assets": [
+    {
+      "id": "web",
+      "name": "Product homepage",
+      "location": "Hero copy",
+      "icon": "globe",
+      "text": "On the Pro plan, your team can make up to 10,000 API requests per minute."
+    },
+    {
+      "id": "sales",
+      "name": "Sales battlecard",
+      "location": "Plan comparison",
+      "icon": "card",
+      "text": "Pro supports 10,000 requests per minute for high-volume integrations."
+    },
+    {
+      "id": "guide",
+      "name": "Developer guide",
+      "location": "Usage limits",
+      "icon": "code",
+      "text": "The Pro plan allows 10,000 requests per minute across all API keys."
+    },
+    {
+      "id": "deck",
+      "name": "Customer presentation",
+      "location": "Slide 8",
+      "icon": "screen",
+      "text": "Relay supports 10,000 requests per minute for your most demanding workflows."
+    },
+    {
+      "id": "overview",
+      "name": "Enterprise overview",
+      "location": "Performance",
+      "icon": "file",
+      "text": "Enterprise customers can send up to 10,000 requests per minute."
+    }
+  ]
+}
