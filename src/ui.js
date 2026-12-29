@@ -42,7 +42,7 @@ $(".wave").innerHTML = Array.from(
 $(".source").innerHTML += " " + icon("external", 15);
 $("#run").innerHTML = icon("play", 16) + " Run checks";
 $("nav .end").innerHTML = icon("reset", 15) + " Reset demo";
-let assets, limits, filter, selected, events, run, timer;
+let assets, limits, filter, selected, events, runs, run, timer;
 const modal = $("dialog");
 const log = (message) => events.unshift(message);
 function announce(s) {
@@ -54,6 +54,7 @@ function init(limit = data.limits.Pro) {
   assets = structuredClone(data.assets);
   limits = { ...data.limits, Pro: limit };
   events = [];
+  runs = [];
   run = 0;
   filter = "all";
   selected = assets[0].id;
@@ -68,6 +69,7 @@ function scan() {
     a.result = check(a.text, limits);
   }
   run++;
+  runs = [...runs.slice(-1), snapshot(run, version(), limits, assets)];
   log(
     `Run #${run} · ${assets.filter((a) => a.result.status === "fail").length} failed, ${assets.filter((a) => a.result.status === "review").length} for review, ${assets.filter((a) => a.result.status === "pass").length} passed. Pro limit ${format(limits.Pro)}/min.`,
   );
@@ -80,7 +82,7 @@ const version = () =>
   limits.Pro === data.limits.Pro ? "v" + data.release : "Simulation";
 function render() {
   $("#summary").innerHTML =
-    `<div class="eyebrow">Relay API &nbsp; / &nbsp; ${version()} &nbsp; · &nbsp; Sample release</div><h2>Pro plan rate limit</h2><div class="rate"><span>${format(data.previous.Pro)}</span>${icon("arrow", 27)}${format(limits.Pro)} <small>requests per minute</small></div>`;
+    `<div class="eyebrow">Relay API &nbsp; / &nbsp; ${escapeText(version())} &nbsp; · &nbsp; Sample release</div><h2>Pro plan rate limit</h2><div class="rate"><span>${format(data.previous.Pro)}</span>${icon("arrow", 27)}${format(limits.Pro)} <small>requests per minute</small></div>`;
   const counts = {
     all: assets.length,
     fail: 0,
@@ -103,7 +105,7 @@ function render() {
     list
       .map(
         (a) =>
-          `<button class="row" data-action="select" data-key="${a.id}" aria-current="${selected === a.id}"><span class="tile">${icon(a.icon, 19)}</span><span>${escapeText(a.name)}<small>${escapeText(a.location)}</small></span><span class="end">${tag(statusOf(a))}</span></button>`,
+          `<button class="row" data-action="select" data-key="${escapeText(a.id)}" aria-current="${selected === a.id}"><span class="tile">${icon(a.icon, 19)}</span><span>${escapeText(a.name)}<small>${escapeText(a.location)}</small></span><span class="end">${tag(statusOf(a))}</span></button>`,
       )
       .join("") || '<p class="empty">No assets match this filter.</p>';
   const a = current(),
@@ -119,7 +121,7 @@ function render() {
   const quote = (replacement = false) =>
     failed
       ? escapeText(a.text.slice(0, r.index)) +
-        (replacement ? `<ins>${r.to}</ins>` : `<del>${r.from}</del>`) +
+        (replacement ? `<ins>${escapeText(r.to)}</ins>` : `<del>${escapeText(r.from)}</del>`) +
         escapeText(a.text.slice(r.index + r.from.length))
       : escapeText(a.text);
   const reason =
@@ -127,13 +129,70 @@ function render() {
     `${r.plan} allows ${r.to} requests per minute. ${s === "pass" ? "This claim matches the release." : "The current claim says " + r.from + "."}`;
   box.innerHTML = `<div class="line"><div><h2>${escapeText(a.name)}</h2><span class="subtitle">${escapeText(a.location)}</span></div>${tag(s)}</div>
  <div class="section"><div class="eyebrow">Current claim</div><div class="quote">${quote()}</div></div>
- <div class="evidence">${icon("file", 18)}<div><button class="link" data-action="source">Relay API ${version()} · Rate limits ${icon("external", 14)}</button><p>${escapeText(reason)}</p></div></div>
+ <div class="evidence">${icon("file", 18)}<div><button class="link" data-action="source">Relay API ${escapeText(version())} · Rate limits ${icon("external", 14)}</button><p>${escapeText(reason)}</p></div></div>
  ${failed ? `<div class="section"><div class="eyebrow">${a.draft ? "Approved draft" : "Suggested correction"}</div><div class="quote">${quote(true)}</div></div>` : ""}
  <div class="line foot"><p>${a.draft ? "Run checks to test the approved draft." : failed ? "Approval stages a local draft. Nothing is published." : r.reason ? "No automatic edit. Ask the asset owner to confirm the plan." : "No edits required."}</p>
  ${a.draft ? '<button class="btn" data-action="run">Run checks</button>' : failed ? `<button class="btn" data-action="approve">${icon("check")}Approve draft</button>` : '<button class="link" data-action="home">All assets</button>'}</div>`;
 }
+function excerpt(asset, runNumber) {
+  const expected = asset.result.to
+    ? escapeText(asset.result.to) + " requests per minute"
+    : "Plan unknown";
+  return `<div><strong>Run #${escapeText(runNumber)}</strong>
+    <p>${escapeText(asset.text)}</p>
+    <span class="tiny">Expected: ${expected}</span></div>`;
+}
+
+function comparePanel() {
+  const [previous, current] = runs;
+  if (!current) return "<p>Run checks again to compare results.</p>";
+  const comparison = compareRuns(previous, current);
+  if (!comparison)
+    return "<p>Comparison unavailable. The runs contain different assets.</p>";
+
+  const describe = (r) => `Run #${escapeText(r.run)} · ${escapeText(r.version)}`;
+  const totals = Object.entries(comparison.counts)
+    .filter(([label, count]) => count || label === "Fixed")
+    .map(([label, count]) => `${count} ${escapeText(label.toLowerCase())}`)
+    .join(" · ");
+  const rows = comparison.rows.map(({ before, after, label }) => {
+    const from = labels[before.result.status];
+    const to = labels[after.result.status];
+    const tone = label === "Unchanged" ? "neutral" : after.result.status;
+    return `<details>
+      <summary>
+        <span class="asset-name">${escapeText(after.name)}</span>
+        <span class="decisions">${escapeText(from)} → ${escapeText(to)}</span>
+        <span class="tag ${escapeText(tone)}">${escapeText(label)}</span>
+      </summary>
+      <div class="excerpts">
+        ${excerpt(before, previous.run)}
+        ${excerpt(after, current.run)}
+      </div>
+    </details>`;
+  });
+  return `<p class="run-pair">${describe(previous)} → ${describe(current)}</p>
+    <p class="totals">${totals}</p>${rows.join("")}`;
+}
+
+function activity() {
+  const pending = assets.some(a => a.draft)
+    ? '<p class="pending">Staged drafts are untested. Run checks to include them.</p>'
+    : "";
+  show(
+    "Activity",
+    `<section class="comparison" aria-labelledby="compare-title">
+      <h3 id="compare-title">Compare runs</h3>
+      ${pending}${comparePanel()}
+    </section>
+    <h3>Event log</h3>
+    <p class="tiny">Latest activity first. Resetting clears this session.</p>
+    <ol>${events.map(x => `<li>${escapeText(x)}</li>`).join("")}</ol>`,
+  );
+}
+
 function show(title, body) {
-  modal.innerHTML = `<div class="line"><h2 id="heading">${title}</h2><button aria-label="Close" data-action="close">${icon("close", 22)}</button></div>${body}`;
+  modal.innerHTML = `<div class="line"><h2 id="heading">${escapeText(title)}</h2><button aria-label="Close" data-action="close">${icon("close", 22)}</button></div>${body}`;
   modal.showModal();
 }
 function source() {
@@ -205,12 +264,7 @@ document.addEventListener("click", (e) => {
       source();
       break;
     case "history":
-      show(
-        "Activity",
-        "<p>Latest activity first. Resetting clears this session.</p><ol>" +
-          events.map((x) => "<li>" + escapeText(x) + "</li>").join("") +
-          "</ol>",
-      );
+      activity();
       break;
     case "help":
       show(

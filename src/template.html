@@ -43,6 +43,7 @@
         color: var(--blue);
       }
       button:focus-visible,
+      summary:focus-visible,
       input:focus-visible {
         outline: 3px solid #8ba4fd;
         outline-offset: 2px;
@@ -423,6 +424,98 @@
       }
       dialog .side {
         flex-wrap: wrap;
+      }
+      dialog:has(.comparison) {
+        width: min(700px, 94%);
+        overflow-wrap: anywhere;
+      }
+      .comparison {
+        margin-bottom: 22px;
+        border-bottom: 1px solid var(--line);
+      }
+      .comparison .pending,
+      .totals {
+        padding: 10px 12px;
+        border-radius: 8px;
+      }
+      .totals {
+        background: #f0f4ff;
+        color: #2545c9;
+        font-weight: 600;
+      }
+      .run-pair {
+        margin-top: 4px;
+      }
+      .comparison summary {
+        cursor: pointer;
+        display: grid;
+        grid-template-columns: 12px 1fr 145px 115px;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 4px;
+        border-top: 1px solid var(--line);
+      }
+      .comparison summary::-webkit-details-marker {
+        display: none;
+      }
+      .comparison summary::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border: solid var(--blue);
+        border-width: 0 2px 2px 0;
+        transform: rotate(-45deg);
+      }
+      .comparison details[open] summary::before {
+        transform: rotate(45deg);
+      }
+      .asset-name {
+        font-weight: 600;
+      }
+      summary:hover .asset-name,
+      details[open] .asset-name {
+        color: var(--blue);
+      }
+      .decisions {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .comparison .tag {
+        justify-self: end;
+      }
+      .neutral {
+        background: #eef1f6;
+        color: #485972;
+      }
+      .excerpts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .excerpts > div {
+        padding: 12px;
+        background: #f6f7fb;
+        border-radius: 8px;
+      }
+      .excerpts p {
+        margin: 5px 0;
+        color: var(--ink);
+      }
+      @media (max-width: 599px) {
+        dialog:has(.comparison) {
+          padding: 16px;
+        }
+        .comparison summary {
+          grid-template-columns: 10px 1fr auto;
+          gap: 2px 7px;
+        }
+        .decisions {
+          grid-area: 2 / 2 / 3 / 4;
+        }
+        .excerpts {
+          grid-template-columns: 1fr;
+        }
       }
       #message {
         position: fixed;

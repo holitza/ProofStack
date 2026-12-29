@@ -1,20 +1,23 @@
 # ProofStack
 
-Marketing regression testing, designed by Matt Holitza. Working portfolio prototype v0.1.
+Marketing regression testing, designed by Matt Holitza. Working portfolio prototype v0.2.
 
-**Try it now.** Open [ProofStack.html](prototype/ProofStack.html) in a modern browser. The file works offline. Select **Product homepage**, approve the proposed local draft and run checks. Compare the customer presentation with the Enterprise overview. Open **View source** and try 10,000. Reset the demo to start over.
+Open [ProofStack.html](prototype/ProofStack.html) locally in a modern browser. The demo works offline without signup.
 
-## Continue in VS Code
+## Compare two runs
 
-Open the extracted ProofStack folder containing this README and AGENTS.md. Open a Codex chat in that workspace and send this prompt.
+1. Approve the **Product homepage** draft. Open **Activity** to see that the draft is still untested.
+2. Close Activity, select **Run checks**, then reopen **Activity**. Expand **Product homepage** to compare 10,000 with 5,000 requests per minute.
+3. Check the other four assets. Two still fail, the presentation needs human review because the plan is missing, and the Enterprise rate remains correct.
+4. Run checks again. The comparison now shows zero fixes because the homepage passed both of the latest checks.
 
-> Read AGENTS.md and HANDOFF.md. Implement PS-01, the run comparison in Activity. Start by running the baseline tests. Preserve the offline demo, add the specified tests, rebuild the HTML, verify the flow and report what changed.
+Only the last two completed runs are kept for comparison. Staging a draft leaves both intact. The event log records approvals and runs for the session. Starting a simulation from **View source**, confirming a reset or reloading the file starts a fresh series.
 
 [Handoff and first issue](HANDOFF.md) · [Product requirements](docs/PRD.md) · [Printable design](docs/ProofStack-PRD.pdf) · [Desktop](docs/desktop.png) · [Mobile](docs/mobile.png)
 
 ## Development
 
-Use Node.js 22.12+ or 24. The baseline has no npm dependencies. From this folder run
+Use Node.js 22.12+ or 24. The demo has no npm dependencies. From this folder run
 
 ```sh
 npm test
@@ -23,7 +26,9 @@ npm run build
 
 Reopen prototype/ProofStack.html after rebuilding. The build script assembles the template, local data and scripts. Change source files, then rebuild. The reference design images and printable brief record v0.1.
 
-Optional browser coverage uses Python 3, Playwright and Chromium. In a Python virtual environment with package downloads available, run
+The Node tests cover the evaluator, all nine decision transitions, counts, isolated snapshots and matching by ID. A missing, duplicate or changed ID makes comparison unavailable.
+
+The browser suite checks the rebuilt offline file at 320, 390, 820 and 1360 pixels. It exercises approval, comparison, keyboard focus, layout, pending drafts, repeated runs, simulation and reset. It uses Python 3, Playwright and Chromium. In a Python virtual environment with package downloads available, run
 
 ```sh
 python -m pip install playwright
@@ -31,7 +36,7 @@ python -m playwright install chromium
 python qa/browser.py
 ```
 
-For an existing Chromium installation, set CHROMIUM_PATH to the browser executable instead of downloading a browser. CAPTURE_DIR may point to an existing folder for screenshots. Run with Python assertions enabled.
+For an existing Chromium installation, set CHROMIUM_PATH to the browser executable instead of downloading a browser. CAPTURE_DIR may point to an existing folder for screenshots of the dashboard and expanded comparison. Run with Python assertions enabled.
 
 ## Scope
 

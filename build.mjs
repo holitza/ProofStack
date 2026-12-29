@@ -4,7 +4,9 @@ const fixture = JSON.stringify(
   JSON.parse(read("fixtures/relay.json")),
 ).replaceAll("<", "\\u003c");
 const code =
-  read("src/check.mjs").replace("export function check", "function check") +
+  ["src/check.mjs", "src/compare.mjs"]
+    .map(file => read(file).replace(/^export function /gm, "function "))
+    .join("\n") +
   "\nconst data = " +
   fixture +
   ";\n" +
