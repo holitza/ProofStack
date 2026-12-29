@@ -74,8 +74,8 @@ def exercise(browser, width, height):
     homepage.locator("summary").press("Enter")
     assert "Failed → Passed" in homepage.inner_text()
     sides = homepage.locator(".excerpts > div")
-    assert "10,000" in sides.first.inner_text()
-    assert "5,000" in sides.last.inner_text()
+    assert "10,000" in sides.first.locator("p").inner_text()
+    assert "5,000" in sides.last.locator("p").inner_text()
     for side in sides.all():
         assert "Expected: 5,000 requests per minute" in side.inner_text()
     left, right = [side.bounding_box() for side in sides.all()]
