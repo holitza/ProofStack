@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ProofStack | Release review</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f6f7fb;
+        color: #152139;
+        font:
+          14px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+        --blue: #304fdd;
+        --ink: #142139;
+        --muted: #596880;
+        --line: #dfe4ee;
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        background: none;
+        cursor: pointer;
+        border: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-weight: 600;
+        padding: 0;
+      }
+      button:hover {
+        color: var(--blue);
+      }
+      button:focus-visible,
+      summary:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #8ba4fd;
+        outline-offset: 2px;
+      }
+      button:active {
+        transform: translateY(1px);
+      }
+      svg {
+        flex: none;
+        vertical-align: middle;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      .wrap {
+        width: min(1150px, 92%);
+        margin: auto;
+      }
+      nav,
+      .line,
+      .brand,
+      .btn,
+      .side {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      nav {
+        height: 72px;
+        gap: 30px;
+      }
+      .brand {
+        font-size: 22px;
+        letter-spacing: -1px;
+        font-weight: 750;
+        gap: 8px;
+        margin-right: 15px;
+      }
+      nav button {
+        font-size: 14px;
+        color: var(--muted);
+        height: 100%;
+      }
+      nav .active {
+        color: var(--blue);
+        box-shadow: inset 0 -3px var(--blue);
+      }
+      .end {
+        margin-left: auto;
+      }
+      .line {
+        justify-content: space-between;
+      }
+      .intro {
+        margin: 30px 0 21px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 33px;
+        line-height: 1.18;
+        letter-spacing: -1.2px;
+      }
+      p,
+      .muted {
+        color: var(--muted);
+      }
+      .intro p {
+        margin-top: 6px;
+        font-size: 15px;
+      }
+      .btn {
+        border-radius: 8px;
+        padding: 11px 17px;
+        background: var(--blue);
+        color: white;
+        gap: 8px;
+        white-space: nowrap;
+        font-size: 14px;
+        box-shadow: 0 2px 3px #09297e18;
+      }
+      .btn:hover {
+        background: #203da9;
+        color: white;
+      }
+      .hero {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background: linear-gradient(110deg, #101e41, #172959 64%, #152654);
+        border-radius: 14px;
+        padding: 25px 29px;
+        color: white;
+        gap: 16px;
+      }
+      .wave {
+        position: absolute;
+        width: 63%;
+        height: 100%;
+        right: 0;
+        top: 0;
+        z-index: -1;
+        pointer-events: none;
+      }
+      .eyebrow {
+        font:
+          600 11px/1.45 ui-monospace,
+          Consolas,
+          monospace;
+        letter-spacing: 1.25px;
+        text-transform: uppercase;
+        color: #54637d;
+      }
+      .hero .eyebrow {
+        color: #b0c6ff;
+      }
+      .hero h2 {
+        font-size: 17px;
+        letter-spacing: -0.2px;
+        margin: 7px 0 3px;
+        font-weight: 500;
+      }
+      .rate {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 34px;
+        letter-spacing: -1px;
+        font-weight: bold;
+        line-height: 1.2;
+      }
+      .rate span {
+        color: #afc0e4;
+        font-weight: 500;
+      }
+      .rate small {
+        font-size: 14px;
+        letter-spacing: 0;
+        color: #d3dfff;
+        font-weight: 400;
+      }
+      .source {
+        border: 1px solid #ffffff60;
+        border-radius: 8px;
+        padding: 10px 14px;
+        color: white;
+        background: #16275adc;
+        font-size: 13px;
+      }
+      .source:hover {
+        background: #fff;
+        color: var(--ink);
+      }
+      .grid {
+        margin-top: 22px;
+        display: grid;
+        grid-template-columns: 41% 1fr;
+        gap: 20px;
+        align-items: start;
+      }
+      .panel {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        box-shadow: 0 2px 5px #13204505;
+        overflow: hidden;
+      }
+      .top {
+        padding: 20px 21px 14px;
+      }
+      h2 {
+        font-size: 18px;
+        letter-spacing: -0.45px;
+      }
+      .tiny {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .filters {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      .filters button {
+        padding: 6px 10px;
+        background: #f4f6fa;
+        color: #4a5870;
+        border-radius: 7px;
+        font-size: 12px;
+      }
+      .filters button[aria-pressed="true"] {
+        background: #e7edff;
+        color: #2545c9;
+      }
+      .filters button:hover {
+        background: #dee6f8;
+      }
+      .row {
+        display: flex;
+        width: 100%;
+        text-align: left;
+        gap: 13px;
+        justify-content: start;
+        padding: 16px 21px;
+        border-top: 1px solid #e8ebf2;
+        font-size: 14px;
+      }
+      .row:hover {
+        background: #f7f9fe;
+      }
+      .row[aria-current="true"] {
+        background: #f0f4ff;
+        box-shadow: inset 3px 0 var(--blue);
+      }
+      .row small,
+      .subtitle {
+        display: block;
+        font-size: 12px;
+        font-weight: 400;
+        color: #62708a;
+        margin-top: 1px;
+      }
+      .tile {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        background: #eff2f8;
+        color: #54657f;
+        flex: none;
+      }
+      .row[aria-current="true"] .tile {
+        color: #2848ce;
+        background: #dfe8ff;
+      }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 9px;
+        font-size: 12px;
+        border-radius: 20px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .fail {
+        background: #ffeded;
+        color: #ae292e;
+      }
+      .pass {
+        background: #e1f7ed;
+        color: #116849;
+      }
+      .review {
+        background: #fff2d6;
+        color: #855005;
+      }
+      .pending {
+        background: #e6edff;
+        color: #294ab7;
+      }
+      .detail {
+        padding: 22px 25px;
+      }
+      .detail h2 {
+        font-size: 21px;
+      }
+      .detail .line {
+        align-items: flex-start;
+      }
+      .section {
+        margin-top: 22px;
+      }
+      .quote {
+        font-size: 16px;
+        line-height: 1.55;
+        margin-top: 7px;
+        color: #1f2a43;
+      }
+      del,
+      ins {
+        padding: 1px 4px;
+        border-radius: 4px;
+        font-weight: 600;
+      }
+      del {
+        background: #ffe4e4;
+        color: #aa242b;
+      }
+      ins {
+        text-decoration: none;
+        background: #d9f6e8;
+        color: #116347;
+      }
+      .evidence {
+        padding: 13px 15px;
+        background: #f5f7fb;
+        border-radius: 8px;
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin-top: 18px;
+        font-size: 13px;
+      }
+      .evidence svg {
+        color: #4664bf;
+        margin-top: 2px;
+      }
+      .evidence p {
+        margin-top: 3px;
+      }
+      .link {
+        color: #2948c5;
+        display: inline-flex;
+        gap: 4px;
+      }
+      .foot {
+        margin-top: 21px;
+        border-top: 1px solid var(--line);
+        padding-top: 17px;
+      }
+      .foot p {
+        font-size: 12px;
+        max-width: 250px;
+      }
+      footer {
+        padding: 17px 0 28px;
+        color: #596880;
+        font-size: 12px;
+      }
+      .empty {
+        padding: 30px 20px;
+      }
+      dialog {
+        color: var(--ink);
+        width: min(500px, 94%);
+        border: 0;
+        border-radius: 16px;
+        padding: 25px;
+        box-shadow: 0 20px 70px #12204844;
+      }
+      dialog::backdrop {
+        background: #0a173c6b;
+      }
+      dialog h2 {
+        font-size: 22px;
+      }
+      dialog p {
+        margin: 12px 0;
+      }
+      dialog .line {
+        margin-bottom: 15px;
+      }
+      dialog ol {
+        padding-left: 20px;
+      }
+      dialog li {
+        padding: 7px 0;
+      }
+      dialog input {
+        padding: 9px;
+        border-radius: 6px;
+        border: 1px solid #a5b0c5;
+        width: 100%;
+        margin: 6px 0 14px;
+      }
+      dialog form {
+        border-top: 1px solid var(--line);
+        margin-top: 20px;
+        padding-top: 16px;
+      }
+      dialog .side {
+        flex-wrap: wrap;
+      }
+      dialog:has(.comparison) {
+        width: min(700px, 94%);
+        overflow-wrap: anywhere;
+      }
+      .comparison {
+        margin-bottom: 22px;
+        border-bottom: 1px solid var(--line);
+      }
+      .comparison .pending,
+      .totals {
+        padding: 10px 12px;
+        border-radius: 8px;
+      }
+      .totals {
+        background: #f0f4ff;
+        color: #2545c9;
+        font-weight: 600;
+      }
+      .run-pair {
+        margin-top: 4px;
+      }
+      .comparison summary {
+        cursor: pointer;
+        display: grid;
+        grid-template-columns: 12px 1fr 145px 115px;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 4px;
+        border-top: 1px solid var(--line);
+      }
+      .comparison summary::-webkit-details-marker {
+        display: none;
+      }
+      .comparison summary::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border: solid var(--blue);
+        border-width: 0 2px 2px 0;
+        transform: rotate(-45deg);
+      }
+      .comparison details[open] summary::before {
+        transform: rotate(45deg);
+      }
+      .asset-name {
+        font-weight: 600;
+      }
+      summary:hover .asset-name,
+      details[open] .asset-name {
+        color: var(--blue);
+      }
+      .decisions {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .comparison .tag {
+        justify-self: end;
+      }
+      .neutral {
+        background: #eef1f6;
+        color: #485972;
+      }
+      .excerpts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .excerpts > div {
+        padding: 12px;
+        background: #f6f7fb;
+        border-radius: 8px;
+      }
+      .excerpts p {
+        margin: 5px 0;
+        color: var(--ink);
+      }
+      @media (max-width: 599px) {
+        dialog:has(.comparison) {
+          padding: 16px;
+        }
+        .comparison summary {
+          grid-template-columns: 10px 1fr auto;
+          gap: 2px 7px;
+        }
+        .decisions {
+          grid-area: 2 / 2 / 3 / 4;
+        }
+        .excerpts {
+          grid-template-columns: 1fr;
+        }
+      }
+      #message {
+        position: fixed;
+        bottom: 19px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #142344;
+        color: white;
+        padding: 11px 17px;
+        border-radius: 9px;
+        width: max-content;
+        max-width: 90%;
+        pointer-events: none;
+      }
+      #message:empty {
+        display: none;
+      }
+      @media (max-width: 990px) {
+        .wrap {
+          width: 95%;
+        }
+        .grid {
+          grid-template-columns: 43% 1fr;
+          gap: 12px;
+        }
+        .row {
+          padding: 14px 12px;
+          gap: 8px;
+        }
+        .detail,
+        .top {
+          padding: 17px;
+        }
+        .filters button {
+          padding: 6px 7px;
+        }
+        nav {
+          gap: 18px;
+        }
+        .foot {
+          flex-wrap: wrap;
+        }
+      }
+      @media (max-width: 800px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .wrap {
+          width: 92%;
+        }
+        nav {
+          height: auto;
+          flex-wrap: wrap;
+          gap: 0 22px;
+          padding-top: 13px;
+        }
+        .brand {
+          width: 100%;
+        }
+        nav button {
+          font-size: 13px;
+          height: 44px;
+        }
+        .intro {
+          margin: 21px 0 16px;
+          align-items: flex-start;
+        }
+        .intro p {
+          font-size: 13px;
+        }
+        .intro h1 {
+          font-size: 26px;
+        }
+        .hero {
+          padding: 19px;
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .rate {
+          font-size: 28px;
+          gap: 8px;
+          flex-wrap: wrap;
+        }
+        .rate small {
+          font-size: 13px;
+        }
+        .wave {
+          opacity: 0.65;
+        }
+        .source {
+          font-size: 12px;
+          padding: 7px 10px;
+        }
+        .row {
+          padding: 13px 16px;
+        }
+        .btn {
+          font-size: 13px;
+          padding: 10px 12px;
+        }
+        .grid {
+          margin-top: 14px;
+        }
+        .detail {
+          scroll-margin: 10px;
+        }
+        .foot p {
+          max-width: none;
+        }
+        footer.line {
+          flex-wrap: wrap;
+        }
+      }
+      @media (max-width: 520px) {
+        nav {
+          gap: 0 14px;
+        }
+        .brand {
+          font-size: 20px;
+        }
+        nav button {
+          font-size: 12px;
+        }
+        nav .end svg {
+          display: none;
+        }
+        .intro {
+          flex-wrap: wrap;
+        }
+        .rate small {
+          width: 100%;
+        }
+        .tile {
+          width: 29px;
+          height: 32px;
+        }
+        .row {
+          font-size: 13px;
+          padding: 12px 10px;
+        }
+        .tag {
+          font-size: 11px;
+          padding: 4px 7px;
+        }
+        .filters {
+          gap: 4px;
+        }
+        .top {
+          padding: 14px 11px;
+        }
+        .detail h2 {
+          font-size: 18px;
+        }
+        .hero .eyebrow {
+          font-size: 10px;
+        }
+        .quote {
+          font-size: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap">
+        <div class="brand">
+          <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <path fill="#93acff" d="M1 22l15-8 15 8-15 8z" />
+            <path fill="#5879fd" d="M1 16l15-8 15 8-15 8z" />
+            <path fill="#2948dc" d="M1 10l15-8 15 8-15 8z" />
+            <path
+              d="M11 10l4 2.5 6-5"
+              stroke="white"
+              stroke-width="2"
+              fill="none"
+            /></svg
+          >ProofStack
+        </div>
+        <button class="active" data-action="home">Review</button
+        ><button data-action="history">Activity</button
+        ><button data-action="help">How it works</button
+        ><button class="end" data-action="reset">Reset demo</button>
+      </nav>
+    </header>
+    <main class="wrap">
+      <div class="line intro">
+        <div>
+          <h1>Release impact</h1>
+          <p>Check marketing claims against the latest product limits.</p>
+        </div>
+        <button class="btn" id="run" data-action="run">Run checks</button>
+      </div>
+      <div class="hero line">
+        <svg
+          class="wave"
+          viewBox="0 0 680 170"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        ></svg>
+        <div id="summary"></div>
+        <button class="source" data-action="source">View source</button>
+      </div>
+      <div class="grid">
+        <section class="panel" aria-label="Asset list">
+          <div class="top">
+            <div class="line">
+              <h2>Marketing assets</h2>
+              <span class="tiny" id="count"></span>
+            </div>
+            <div class="filters" id="filters"></div>
+          </div>
+          <div id="rows"></div>
+        </section>
+        <section
+          class="panel detail"
+          tabindex="-1"
+          id="detail"
+          aria-label="Claim details"
+        ></section>
+      </div>
+      <footer class="line">
+        <span>ProofStack &nbsp; / &nbsp; Portfolio demo by Matt Holitza</span
+        ><span>Fictional data &nbsp; · &nbsp; Local session only</span>
+      </footer>
+    </main>
+    <dialog aria-labelledby="heading"></dialog>
+    <div id="message" role="status"></div>
+    <script>
+      // One rate per curated excerpt. Escalate missing scope and known ambiguous phrasing.
+function check(text, limits) {
+  const review = (reason) => ({ status: "review", reason });
+  if (typeof text !== "string") return review("Missing excerpt.");
+  const plans = [
+    ...new Set(
+      (text.match(/\b(Pro|Enterprise)\b/gi) || []).map((p) => p.toLowerCase()),
+    ),
+  ];
+  if (plans.length !== 1)
+    return review(
+      "Which plan does this refer to? Confirm the audience before suggesting a limit.",
+    );
+  const plan = plans[0] === "pro" ? "Pro" : "Enterprise";
+  const limit = limits?.[plan];
+  if (!Number.isSafeInteger(limit) || limit <= 0)
+    return review("The release has no usable limit for this plan.");
+  const rates = [
+    ...text.matchAll(
+      /(?<![\w.,+-])(\d{1,3}(?:,\d{3})+|\d+)\s+(?:API\s+)?requests\s+per\s+minute\b/gi,
+    ),
+  ];
+  if (
+    rates.length !== 1 ||
+    /\b(no|not|less|more|over|under|minimum|at least|burst|except|formerly|previously|unlimited)\b/i.test(
+      text,
+    ) ||
+    (text.match(/\d[\d,]*/g) || []).length !== 1
+  )
+    return review(
+      "Confirm the rate, timeframe and wording before changing this claim.",
+    );
+  const from = rates[0][1],
+    index = rates[0].index;
+  if (
+    !Number.isSafeInteger(Number(from.replaceAll(",", ""))) ||
+    /^0/.test(from)
+  )
+    return review("Check the number format.");
+  const to = limit.toLocaleString("en-US");
+  const status = Number(from.replaceAll(",", "")) === limit ? "pass" : "fail";
+  return {
+    status,
+    plan,
+    from,
+    to,
+    index,
+    suggestion:
+      status === "fail"
+        ? text.slice(0, index) + to + text.slice(index + from.length)
+        : null,
+  };
+}
+
+// Keep only checked evidence. Drafts belong to the working session.
+function snapshot(run, version, limits, assets) {
+  return structuredClone({
+    run,
+    version,
+    limits,
+    assets: assets.map(({ id, name, text, result }) => ({
+      id, name, text, result,
+    })),
+  });
+}
+
+function changeLabel(previous, current) {
+  if (current === "review") return "Needs review";
+  if (current === "fail")
+    return previous === "fail" ? "Still failed" : "Newly failed";
+  if (previous === "fail") return "Fixed";
+  return previous === "review" ? "Verified" : "Unchanged";
+}
+
+function compareRuns(previous, current) {
+  const remaining = new Map(current.assets.map(asset => [asset.id, asset]));
+  if (remaining.size !== current.assets.length ||
+      remaining.size !== previous.assets.length) return null;
+
+  const rows = [];
+  const counts = {
+    Fixed: 0,
+    "Still failed": 0,
+    "Newly failed": 0,
+    "Needs review": 0,
+    Verified: 0,
+    Unchanged: 0,
+  };
+  // Consume each match once so a repeated ID on either side fails closed.
+  for (const before of previous.assets) {
+    const after = remaining.get(before.id);
+    if (!before.id || !after) return null;
+    remaining.delete(before.id);
+    const label = changeLabel(before.result.status, after.result.status);
+    rows.push({ before, after, label });
+    counts[label]++;
+  }
+  return { rows, counts };
+}
+
+const data = {"release":"2.4","limits":{"Pro":5000,"Enterprise":10000},"previous":{"Pro":10000,"Enterprise":10000},"assets":[{"id":"web","name":"Product homepage","location":"Hero copy","icon":"globe","text":"On the Pro plan, your team can make up to 10,000 API requests per minute."},{"id":"sales","name":"Sales battlecard","location":"Plan comparison","icon":"card","text":"Pro supports 10,000 requests per minute for high-volume integrations."},{"id":"guide","name":"Developer guide","location":"Usage limits","icon":"code","text":"The Pro plan allows 10,000 requests per minute across all API keys."},{"id":"deck","name":"Customer presentation","location":"Slide 8","icon":"screen","text":"Relay supports 10,000 requests per minute for your most demanding workflows."},{"id":"overview","name":"Enterprise overview","location":"Performance","icon":"file","text":"Enterprise customers can send up to 10,000 requests per minute."}]};
+const $ = (selector) => document.querySelector(selector);
+const paths = {
+  globe:
+    "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20Z",
+  card: "M3 4h18v16H3zM3 9h18M7 13h4m-4 3h6",
+  code: "M8 6l-6 6 6 6m8-12 6 6-6 6M14 3l-4 18",
+  screen: "M2 4h20v13H2zM12 17v4m-5 0h10M6 13l4-4 3 2 4-4",
+  file: "M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6",
+  review: "M12 3 1 21h22zM12 9v5m0 3v.2",
+  fail: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M8 8l8 8m0-8-8 8",
+  pass: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 12l3 3 7-7",
+  pending: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2",
+  arrow: "M3 12h18m-7-7 7 7-7 7",
+  external: "M6 18 18 6M7 6h11v11",
+  close: "M6 6l12 12M18 6 6 18",
+  reset: "M3 4v6h6M3 10a9 9 0 1 1 2 8",
+  play: "M6 3l14 9-14 9z",
+  check: "M4 12l5 5L20 6",
+};
+const icon = (name, n = 17) =>
+  `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
+const escapeText = (value) =>
+  String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+const format = (n) => n.toLocaleString("en-US");
+const labels = {
+  fail: "Failed",
+  review: "Review",
+  pass: "Passed",
+  pending: "Staged",
+};
+const tag = (status) =>
+  `<span class="tag ${status}">${icon(status, 14)}${labels[status]}</span>`;
+$(".wave").innerHTML = Array.from(
+  { length: 38 },
+  (_, i) =>
+    `<path d="M0 ${170 + i * 3} C180 ${210 - i * 6} 225 ${-142 + i * 10} 398 ${54 + i * 4} S600 ${135 - i * 7} 730 ${-65 + i * 2}" stroke="${i % 5 ? "#6388ff" : "#97c6ff"}" opacity=".52" stroke-width=".9" fill="none"/>`,
+).join("");
+$(".source").innerHTML += " " + icon("external", 15);
+$("#run").innerHTML = icon("play", 16) + " Run checks";
+$("nav .end").innerHTML = icon("reset", 15) + " Reset demo";
+let assets, limits, filter, selected, events, runs, run, timer;
+const modal = $("dialog");
+const log = (message) => events.unshift(message);
+function announce(s) {
+  clearTimeout(timer);
+  $("#message").textContent = s;
+  timer = setTimeout(() => ($("#message").textContent = ""), 3200);
+}
+function init(limit = data.limits.Pro) {
+  assets = structuredClone(data.assets);
+  limits = { ...data.limits, Pro: limit };
+  events = [];
+  runs = [];
+  run = 0;
+  filter = "all";
+  selected = assets[0].id;
+  scan();
+}
+function scan() {
+  for (const a of assets) {
+    if (a.draft) {
+      a.text = a.draft;
+      delete a.draft;
+    }
+    a.result = check(a.text, limits);
+  }
+  run++;
+  runs = [...runs.slice(-1), snapshot(run, version(), limits, assets)];
+  log(
+    `Run #${run} · ${assets.filter((a) => a.result.status === "fail").length} failed, ${assets.filter((a) => a.result.status === "review").length} for review, ${assets.filter((a) => a.result.status === "pass").length} passed. Pro limit ${format(limits.Pro)}/min.`,
+  );
+  filter = "all";
+  render();
+}
+const statusOf = (a) => (a.draft ? "pending" : a.result.status);
+const current = () => assets.find((a) => a.id === selected);
+const version = () =>
+  limits.Pro === data.limits.Pro ? "v" + data.release : "Simulation";
+function render() {
+  $("#summary").innerHTML =
+    `<div class="eyebrow">Relay API &nbsp; / &nbsp; ${escapeText(version())} &nbsp; · &nbsp; Sample release</div><h2>Pro plan rate limit</h2><div class="rate"><span>${format(data.previous.Pro)}</span>${icon("arrow", 27)}${format(limits.Pro)} <small>requests per minute</small></div>`;
+  const counts = {
+    all: assets.length,
+    fail: 0,
+    review: 0,
+    pass: 0,
+    pending: 0,
+  };
+  assets.forEach((a) => counts[statusOf(a)]++);
+  $("#count").textContent = "Run #" + run;
+  $("#filters").innerHTML = Object.keys(counts)
+    .filter((k) => k !== "pending" || counts[k])
+    .map(
+      (k) =>
+        `<button data-action="filter" data-key="${k}" aria-pressed="${filter === k}">${labels[k] || "All"} ${counts[k]}</button>`,
+    )
+    .join("");
+  const list = assets.filter((a) => filter === "all" || filter === statusOf(a));
+  if (!list.some((a) => a.id === selected)) selected = list[0]?.id;
+  $("#rows").innerHTML =
+    list
+      .map(
+        (a) =>
+          `<button class="row" data-action="select" data-key="${escapeText(a.id)}" aria-current="${selected === a.id}"><span class="tile">${icon(a.icon, 19)}</span><span>${escapeText(a.name)}<small>${escapeText(a.location)}</small></span><span class="end">${tag(statusOf(a))}</span></button>`,
+      )
+      .join("") || '<p class="empty">No assets match this filter.</p>';
+  const a = current(),
+    box = $("#detail");
+  if (!a) {
+    box.innerHTML =
+      "<h2>Nothing to show</h2><p>Select All to see every asset.</p>";
+    return;
+  }
+  const r = a.result,
+    s = statusOf(a),
+    failed = r.status === "fail";
+  const quote = (replacement = false) =>
+    failed
+      ? escapeText(a.text.slice(0, r.index)) +
+        (replacement ? `<ins>${escapeText(r.to)}</ins>` : `<del>${escapeText(r.from)}</del>`) +
+        escapeText(a.text.slice(r.index + r.from.length))
+      : escapeText(a.text);
+  const reason =
+    r.reason ||
+    `${r.plan} allows ${r.to} requests per minute. ${s === "pass" ? "This claim matches the release." : "The current claim says " + r.from + "."}`;
+  box.innerHTML = `<div class="line"><div><h2>${escapeText(a.name)}</h2><span class="subtitle">${escapeText(a.location)}</span></div>${tag(s)}</div>
+ <div class="section"><div class="eyebrow">Current claim</div><div class="quote">${quote()}</div></div>
+ <div class="evidence">${icon("file", 18)}<div><button class="link" data-action="source">Relay API ${escapeText(version())} · Rate limits ${icon("external", 14)}</button><p>${escapeText(reason)}</p></div></div>
+ ${failed ? `<div class="section"><div class="eyebrow">${a.draft ? "Approved draft" : "Suggested correction"}</div><div class="quote">${quote(true)}</div></div>` : ""}
+ <div class="line foot"><p>${a.draft ? "Run checks to test the approved draft." : failed ? "Approval stages a local draft. Nothing is published." : r.reason ? "No automatic edit. Ask the asset owner to confirm the plan." : "No edits required."}</p>
+ ${a.draft ? '<button class="btn" data-action="run">Run checks</button>' : failed ? `<button class="btn" data-action="approve">${icon("check")}Approve draft</button>` : '<button class="link" data-action="home">All assets</button>'}</div>`;
+}
+function excerpt(asset, runNumber) {
+  const expected = asset.result.to
+    ? escapeText(asset.result.to) + " requests per minute"
+    : "Plan unknown";
+  return `<div><strong>Run #${escapeText(runNumber)}</strong>
+    <p>${escapeText(asset.text)}</p>
+    <span class="tiny">Expected: ${expected}</span></div>`;
+}
+
+function comparePanel() {
+  const [previous, current] = runs;
+  if (!current) return "<p>Run checks again to compare results.</p>";
+  const comparison = compareRuns(previous, current);
+  if (!comparison)
+    return "<p>Comparison unavailable. The runs contain different assets.</p>";
+
+  const describe = (r) => `Run #${escapeText(r.run)} · ${escapeText(r.version)}`;
+  const totals = Object.entries(comparison.counts)
+    .filter(([label, count]) => count || label === "Fixed")
+    .map(([label, count]) => `${count} ${escapeText(label.toLowerCase())}`)
+    .join(" · ");
+  const rows = comparison.rows.map(({ before, after, label }) => {
+    const from = labels[before.result.status];
+    const to = labels[after.result.status];
+    const tone = label === "Unchanged" ? "neutral" : after.result.status;
+    return `<details>
+      <summary>
+        <span class="asset-name">${escapeText(after.name)}</span>
+        <span class="decisions">${escapeText(from)} → ${escapeText(to)}</span>
+        <span class="tag ${escapeText(tone)}">${escapeText(label)}</span>
+      </summary>
+      <div class="excerpts">
+        ${excerpt(before, previous.run)}
+        ${excerpt(after, current.run)}
+      </div>
+    </details>`;
+  });
+  return `<p class="run-pair">${describe(previous)} → ${describe(current)}</p>
+    <p class="totals">${totals}</p>${rows.join("")}`;
+}
+
+function activity() {
+  const pending = assets.some(a => a.draft)
+    ? '<p class="pending">Staged drafts are untested. Run checks to include them.</p>'
+    : "";
+  show(
+    "Activity",
+    `<section class="comparison" aria-labelledby="compare-title">
+      <h3 id="compare-title">Compare runs</h3>
+      ${pending}${comparePanel()}
+    </section>
+    <h3>Event log</h3>
+    <p class="tiny">Latest activity first. Resetting clears this session.</p>
+    <ol>${events.map(x => `<li>${escapeText(x)}</li>`).join("")}</ol>`,
+  );
+}
+
+function show(title, body) {
+  modal.innerHTML = `<div class="line"><h2 id="heading">${escapeText(title)}</h2><button aria-label="Close" data-action="close">${icon("close", 22)}</button></div>${body}`;
+  modal.showModal();
+}
+function source() {
+  show(
+    "Relay API · " + version(),
+    `<div class="eyebrow">Release notes / Rate limits</div><p>The Pro rate limit changes from ${format(data.previous.Pro)} to <strong>${format(limits.Pro)} requests per minute</strong>. Enterprise stays at ${format(limits.Enterprise)} requests per minute.</p><p class="tiny">Fictional product specification for this demo.</p>
+ <form><label for="limit"><strong>Try another Pro limit</strong></label><input type="number" min="1" step="1" max="999999" id="limit" required value="${limits.Pro}"><p class="tiny">Starting a simulation replaces local drafts and activity with a fresh run on the original copy.</p><button class="btn">Start simulation</button></form>`,
+  );
+  $("dialog form").onsubmit = (e) => {
+    e.preventDefault();
+    const n = $("#limit").valueAsNumber;
+    if (Number.isInteger(n) && n > 0 && n < 1000000) {
+      modal.close();
+      init(n);
+      announce(events[0]);
+    }
+  };
+}
+function focusDetail() {
+  $("#detail").focus({ preventScroll: true });
+  if (matchMedia("(max-width:800px)").matches)
+    $("#detail").scrollIntoView({ block: "start" });
+}
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-action]");
+  if (!btn) return;
+  const { action, key } = btn.dataset;
+  switch (action) {
+    case "select":
+      selected = key;
+      render();
+      focusDetail();
+      break;
+    case "filter":
+      filter = key;
+      render();
+      $("#filters [aria-pressed=true]").focus({ preventScroll: true });
+      break;
+    case "home":
+      filter = "all";
+      render();
+      $(".row").focus();
+      break;
+    case "run":
+      scan();
+      announce(events[0]);
+      if (btn.id !== "run") focusDetail();
+      break;
+    case "approve": {
+      const a = current();
+      if (!a?.result.suggestion || a.draft) return;
+      a.draft = a.result.suggestion;
+      log(
+        "Approved a local draft for " +
+          a.name +
+          " · " +
+          a.result.from +
+          " to " +
+          a.result.to +
+          ".",
+      );
+      filter = "all";
+      render();
+      focusDetail();
+      announce("Draft staged. Run checks to verify it.");
+      break;
+    }
+    case "source":
+      source();
+      break;
+    case "history":
+      activity();
+      break;
+    case "help":
+      show(
+        "How it works",
+        "<p>ProofStack checks whether a product release makes existing marketing copy inaccurate.</p><ol><li>Select a failed asset and inspect the rate in the release notes.</li><li>Approve a draft. Run checks to verify the change locally.</li><li>Compare the presentation with the Enterprise overview. A missing plan needs a human decision.</li><li>Open View source and try a Pro limit of 10,000 to simulate an unchanged release.</li></ol><p>These rules compare one explicit rate per excerpt. A pass covers that rate only. No AI service, publishing or data storage is connected.</p>",
+      );
+      break;
+    case "reset":
+      show(
+        "Reset the demo?",
+        '<p>This clears local edits and activity and restores the sample release.</p><div class="side"><button class="btn" data-action="confirm">Reset demo</button><button data-action="close">Cancel</button></div>',
+      );
+      break;
+    case "confirm":
+      modal.close();
+      init();
+      announce("Sample release restored.");
+      break;
+    case "close":
+      modal.close();
+      break;
+  }
+});
+init();
+
+    </script>
+  </body>
+</html>
