@@ -2,7 +2,9 @@
 
 Marketing regression testing, designed by Matt Holitza. Working portfolio prototype v0.2.
 
-Open [ProofStack.html](prototype/ProofStack.html) locally in a modern browser. The demo works offline without signup.
+[Visit ProofStack](https://holitza.github.io/ProofStack/) · [Launch the demo](https://holitza.github.io/ProofStack/ProofStack.html)
+
+For offline use, choose **Download offline demo** on the landing page or open [ProofStack.html](prototype/ProofStack.html) from a local checkout. No signup is required.
 
 ## Compare two runs
 
@@ -37,6 +39,20 @@ python qa/browser.py
 ```
 
 For an existing Chromium installation, set CHROMIUM_PATH to the browser executable instead of downloading a browser. CAPTURE_DIR may point to an existing folder for screenshots of the dashboard and expanded comparison. Run with Python assertions enabled.
+
+## GitHub Pages
+
+The landing page lives in `prototype/index.html` and uses `landing.css` and `proofstack.svg` alongside the generated demo. Run `python qa/landing.py` with the browser setup above. It serves the folder temporarily on localhost and verifies both the download and the interactive demo. Set `PAGES_URL=https://holitza.github.io/ProofStack/` to check the deployed version.
+
+GitHub Pages serves the root of `gh-pages`. Updating `main` alone does not deploy. After rebuilding, testing and committing an approved release to main, review the contents of `prototype/` before publishing. The following commands publish only that committed directory and preserve the previous Pages commit.
+
+```sh
+git fetch origin gh-pages
+git ls-tree -r --name-only main:prototype
+# After reviewing the file list
+release=$(git commit-tree main:prototype -p origin/gh-pages -m "Publish ProofStack $(git rev-parse --short main)")
+git push origin "$release:refs/heads/gh-pages"
+```
 
 ## Scope
 
